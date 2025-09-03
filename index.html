@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random guess game</title>
+    <style>
+        body{
+            background-color: aqua;
+            text-align:center;
+            font-family: Arial, sans-serif;
+        }
+        #restartBtn{
+            display: none;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Random guess game</h2>
+    <p>Guess the number between 1 to 100</p>
+    <input type="number" id="userInput" placeholder="Enter a number">
+    <button id="checkBtn">Check</button>
+    <p id="messaeg"></p>
+    <p id="attempts">Attempts: 0</p>
+    <button id="restartBtn">Restart Game</button>
+
+    <script>
+        let randomNumber = Math.floor(Math.random() * 100) + 1; 
+        let attempts = 0;
+        const maxAttempts = 10;
+
+        const userInput = document.querySelector("#userInput");
+        const checkBtn = document.querySelector("#checkBtn");
+        const messaeg = document.querySelector("#messaeg");
+        const attemptsDisplay = document.querySelector("#attempts");
+        const restartBtn = document.querySelector("#restartBtn");
+
+        checkBtn.addEventListener('click', () => {
+            const guess = Number(userInput.value);
+
+            if (!guess || guess < 1 || guess > 100) {
+                messaeg.textContent = "⚠️ Please enter a number between 1 and 100!";
+                return;
+            }
+
+            attempts++;
+            attemptsDisplay.textContent = `Attempts: ${attempts}`;
+
+            if (guess < randomNumber) {
+                messaeg.textContent = 'Too low 🔽';
+            } else if (guess > randomNumber) {
+                messaeg.textContent = "Too high 🔼";
+            } else {
+                messaeg.textContent = "🎉 Congratulations! You guessed the right number!";
+                checkBtn.disabled = true;
+                restartBtn.style.display = "inline-block";
+            }
+
+            if (attempts >= maxAttempts && guess !== randomNumber) {
+                messaeg.textContent = `😢 Game Over! The number was ${randomNumber}`;
+                checkBtn.disabled = true;
+                restartBtn.style.display = "inline-block";
+            }
+        });
+
+        restartBtn.addEventListener('click', () => {
+            randomNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            attemptsDisplay.textContent = "Attempts: 0";
+            messaeg.textContent = "";
+            userInput.value = "";
+            checkBtn.disabled = false;
+            restartBtn.style.display = "none";
+        });
+    </script>
+</body>
+</html>
